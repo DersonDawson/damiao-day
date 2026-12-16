@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAMIÃO DAY — 16.12</title>
+<meta name="description" content="Sistema Oficial de Detecção de Aniversariantes. Edição Damião.">
+<meta property="og:title" content="DAMIÃO DAY — 16.12">
+<meta property="og:description" content="O sistema detectou um aniversariante. Ou dois. Ou uma careca.">
+<meta property="og:image" content="img/carecas.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥚</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --roxo-900:#1c0f2b; --roxo-800:#2a1640; --roxo-700:#3b1f59; --roxo-500:#6b3fa0;
+  --ouro:#e6b94a; --ouro-claro:#f6dc8f; --creme:#f7efdf; --papel:#fffaf0;
+  --tinta:#2a1f33; --suave:#6d6076; --verde:#2f9e6b; --vermelho:#c8413b;
+  --raio:18px; --sombra:0 14px 40px rgba(10,3,20,.45);
+  --titulo:"Cinzel",Georgia,serif; --texto:"DM Sans",system-ui,sans-serif; --mono:"DM Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--texto);color:var(--creme);line-height:1.5;
+  background:radial-gradient(1200px 700px at 50% -10%,var(--roxo-700),var(--roxo-900) 60%) fixed,var(--roxo-900);
+  min-height:100vh;-webkit-font-smoothing:antialiased}
+main{max-width:540px;margin:0 auto;padding:0 18px 120px}
+h1,h2,h3{font-family:var(--titulo);letter-spacing:.04em;line-height:1.15}
+button{font:inherit;cursor:pointer;border:0}
+img{max-width:100%;display:block}
+.btn{background:linear-gradient(180deg,var(--ouro-claro),var(--ouro));color:var(--roxo-900);font-weight:700;
+  padding:14px 22px;border-radius:999px;box-shadow:0 6px 0 #a47d1f,0 12px 24px rgba(0,0,0,.35);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #a47d1f}
+.btn.sec{background:transparent;color:var(--ouro-claro);box-shadow:inset 0 0 0 2px var(--ouro);}
+.btn:disabled{opacity:.5;cursor:default}
+.oculto{display:none!important}
+
+/* ---------- entrada ---------- */
+#porta{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;padding:24px;
+  background:radial-gradient(700px 500px at 50% 30%,var(--roxo-500),var(--roxo-900) 70%)}
+#porta .selo{font-size:84px;animation:balanca 2.4s ease-in-out infinite;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+#porta h1{font-size:clamp(40px,13vw,68px);color:var(--ouro-claro);text-shadow:0 3px 0 #7a5a12;margin:10px 0 6px}
+#porta p{color:#d9cbe8;max-width:330px;margin:0 auto 26px}
+#porta small{display:block;margin-top:18px;color:#a892bf;font-family:var(--mono);font-size:12px}
+@keyframes balanca{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+
+/* ---------- topo ---------- */
+header.topo{text-align:center;padding:26px 0 16px}
+.faixa{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ouro-claro);border:1px solid rgba(230,185,74,.5);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+header.topo h1{font-size:clamp(32px,10vw,48px);color:var(--ouro-claro)}
+header.topo p{color:#d9cbe8;margin-top:10px}
+
+/* ---------- abas ---------- */
+nav.abas{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:8px 4px;margin:0 -12px;
+  background:rgba(28,15,43,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(230,185,74,.35)}
+nav.abas button{background:transparent;color:#cdb7e2;border-radius:12px;padding:7px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9.5px;font-weight:700;line-height:1.1}
+nav.abas button span{font-size:21px;line-height:1}
+nav.abas button.ativa{background:linear-gradient(180deg,var(--ouro-claro),var(--ouro));color:var(--roxo-900);box-shadow:0 3px 0 #a47d1f}
+.painel{display:none}
+.painel.ativa{display:block;animation:entra .25s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.proxima{margin-top:22px;padding-top:16px;border-top:1px dashed #d9cdb6;text-align:center}
+
+/* ---------- cartões ---------- */
+section.atracao{background:var(--papel);color:var(--tinta);border-radius:var(--raio);padding:22px 20px 26px;margin:18px 0;
+  box-shadow:var(--sombra);position:relative;overflow:hidden}
+section.atracao::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;
+  background:repeating-linear-gradient(90deg,var(--ouro) 0 14px,var(--roxo-500) 14px 28px)}
+.num{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--roxo-500)}
+section.atracao h2{font-size:25px;color:var(--roxo-800);margin:4px 0 6px}
+.sub{color:var(--suave);font-size:15px;margin-bottom:16px}
+.centro{text-align:center}
+.linha-btn{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+
+/* ---------- 1 detector ---------- */
+.visor{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/5;max-width:340px;margin:0 auto}
+.visor img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.visor .mira{position:absolute;inset:12% 16% 22% 16%;border:2px solid #57ffa5;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,20,10,.28);opacity:0;transition:opacity .3s}
+.visor .feixe{position:absolute;left:0;right:0;height:3px;background:#57ffa5;box-shadow:0 0 18px 6px rgba(87,255,165,.7);top:0;opacity:0}
+.visor.varrendo .mira{opacity:1}
+.visor.varrendo .feixe{opacity:1;animation:varre 1.3s linear infinite alternate}
+@keyframes varre{from{top:6%}to{top:92%}}
+.terminal{font-family:var(--mono);font-size:12.5px;background:#12091c;color:#8ff5c0;border-radius:12px;padding:12px 14px;margin-top:14px;min-height:118px;white-space:pre-wrap}
+.veredito{margin-top:14px;border-radius:14px;padding:14px;text-align:center;border:2px dashed var(--roxo-500);background:#f3e9ff}
+.veredito b{display:block;font-family:var(--titulo);font-size:22px;color:var(--roxo-800)}
+.veredito .pct{font-family:var(--mono);font-size:13px;color:var(--verde)}
+.veredito.erro{border-color:var(--vermelho);background:#fff0ee}
+.errata{margin-top:14px;background:#fff7dc;border-left:5px solid var(--ouro);padding:12px 14px;border-radius:10px;font-size:15px}
+.errata img{border-radius:10px;margin-top:10px}
+
+/* ---------- 2 jogo ---------- */
+.placar{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--suave);margin-bottom:10px}
+.careca-box{height:210px;border-radius:14px;background:#1b1022 center/cover no-repeat;display:grid;place-items:center;font-size:120px;
+  box-shadow:inset 0 0 0 3px var(--roxo-800),inset 0 0 60px rgba(0,0,0,.5);image-rendering:auto;position:relative;overflow:hidden}
+.careca-box .zoom{position:absolute;right:8px;bottom:8px;font-family:var(--mono);font-size:10px;background:rgba(0,0,0,.6);color:#fff;padding:3px 7px;border-radius:6px}
+.opcoes{display:grid;gap:10px;margin-top:14px}
+.opcoes button{background:#fff;border:2px solid var(--roxo-800);color:var(--roxo-800);font-weight:700;padding:13px;border-radius:12px;transition:transform .08s}
+.opcoes button:active{transform:scale(.97)}
+.opcoes button.certo{background:var(--verde);border-color:var(--verde);color:#fff}
+.opcoes button.errado{background:var(--vermelho);border-color:var(--vermelho);color:#fff}
+.retorno{margin-top:12px;min-height:48px;font-size:15px;text-align:center}
+.laudo{background:#f3e9ff;border-radius:14px;padding:16px;text-align:center}
+.laudo b{font-family:var(--titulo);font-size:20px;color:var(--roxo-800)}
+
+/* ---------- 3 previsão ---------- */
+.retrato{position:relative;max-width:320px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.retrato svg{position:absolute;inset:0;width:100%;height:100%}
+.ano{font-family:var(--titulo);font-size:46px;color:var(--roxo-800);text-align:center;margin-top:12px}
+input[type=range]{width:100%;margin:10px 0 4px;accent-color:var(--roxo-500);height:30px}
+.escala{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--suave)}
+.fase{margin-top:12px;text-align:center;font-weight:700;color:var(--roxo-700)}
+.frase{margin-top:6px;text-align:center;font-style:italic;color:var(--suave);min-height:46px}
+.medidor{height:10px;border-radius:99px;background:#e7dcf3;overflow:hidden;margin-top:12px}
+.medidor i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--verde),var(--ouro),var(--vermelho))}
+
+/* ---------- 4 carteirinha ---------- */
+#cartao{width:100%;border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.juramento{margin-top:16px;background:#fff;border:1px solid #e6dbc5;border-radius:12px;padding:14px;font-size:14.5px}
+.juramento h3{font-size:14px;color:var(--roxo-700);margin-bottom:6px}
+
+/* ---------- 5 vela ---------- */
+.altar{background:radial-gradient(260px 240px at 50% 35%,#3a2148,#150a1f 75%);border-radius:14px;padding:34px 0 22px;display:grid;place-items:center;transition:background .6s}
+.altar.acesa{background:radial-gradient(300px 280px at 50% 28%,#b9742a,#3a1c22 55%,#150a1f 85%)}
+.vela{position:relative;width:150px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chama{width:26px;height:52px;margin:0 auto -4px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+  background:radial-gradient(circle at 50% 75%,#fff 0 14%,#ffe28a 30%,#ff9b2f 62%,rgba(255,90,0,0) 76%);
+  transform-origin:50% 100%;opacity:0;transform:scale(.2);transition:opacity .4s,transform .4s;filter:drop-shadow(0 0 18px #ffb347)}
+.acesa .chama{opacity:1;transform:scale(1);animation:tremula .22s ease-in-out infinite alternate}
+@keyframes tremula{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.07,.95) rotate(3deg)}}
+.pavio{width:3px;height:12px;background:#2a1b12;margin:0 auto}
+.copo{background:linear-gradient(90deg,#f1e6cf,#fffdf4 35%,#efe1c4 70%,#d9c7a2);border-radius:10px 10px 14px 14px;height:250px;
+  box-shadow:inset 0 10px 0 #fff8e3,0 14px 30px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+.rotulo{width:118px;background:var(--roxo-800);color:var(--ouro-claro);border:3px double var(--ouro);border-radius:60px 60px 8px 8px;padding:12px 8px 10px;text-align:center}
+.rotulo .santo{width:78px;height:78px;border-radius:50%;margin:0 auto 6px;background:url(img/carecas.png) no-repeat;background-size:312px;background-position:-166px 6px;
+  box-shadow:0 0 0 3px var(--ouro),0 0 0 7px rgba(246,220,143,.35),0 0 22px 8px rgba(246,220,143,.55)}
+.rotulo b{font-family:var(--titulo);font-size:14px;display:block;line-height:1.1}
+.rotulo span{font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-top:4px;color:#dcc7f0}
+.dica{font-family:var(--mono);font-size:12px;color:#cdb7e2;margin-top:16px}
+.oracao{margin-top:16px;background:#fff;border:1px solid #e6dbc5;border-radius:12px;padding:16px;font-size:15.5px}
+.oracao h3{font-size:15px;color:var(--roxo-700);margin-bottom:8px;text-align:center}
+.oracao .amem{text-align:center;font-family:var(--titulo);margin-top:10px;color:var(--roxo-700)}
+
+/* ---------- banda ---------- */
+.disco{background:#0d1a3a;border-radius:6px;padding:10px;box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.15)}
+.disco-topo{display:flex;align-items:stretch;gap:8px;margin-bottom:8px}
+.disco-topo h3{flex:1;font-family:var(--texto);font-weight:700;font-size:clamp(22px,7.4vw,34px);letter-spacing:-.02em;line-height:.95;color:#fff;text-transform:uppercase;align-self:center}
+.disco-topo .selo-v{background:#c8241c;color:#fff;font-weight:700;font-size:11px;line-height:1.15;text-transform:uppercase;padding:6px 8px;display:flex;align-items:center;text-align:center;max-width:44%}
+.grade{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.quadro{position:relative;aspect-ratio:1;overflow:hidden;background:#1a2d5c}
+.quadro img{position:absolute;max-width:none;filter:grayscale(1) contrast(1.25) brightness(1.05)}
+.quadro::after{content:"";position:absolute;inset:0;background:#2a56c6;mix-blend-mode:color;opacity:.85}
+.quadro.espelho{transform:scaleX(-1)}
+.disco-rodape{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:#9fb4e6;margin-top:7px;text-transform:uppercase;letter-spacing:.08em}
+.formacao{margin-top:16px;display:grid;gap:6px}
+.formacao div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted #cdbfa8;padding-bottom:5px;font-size:14.5px}
+.formacao b{color:var(--roxo-800)}
+.formacao span{color:var(--suave);text-align:right}
+.faixas{margin-top:16px;background:#fff;border:1px solid #e6dbc5;border-radius:12px;padding:14px 16px}
+.faixas h3{font-size:14px;color:var(--roxo-700);margin-bottom:6px}
+.faixas ol{padding-left:22px;font-size:14.5px}
+.faixas li{padding:2px 0}
+
+/* ---------- final ---------- */
+.final{text-align:center;padding:22px 6px 0}
+.final h2{font-size:30px;color:var(--ouro-claro)}
+.carta{background:var(--papel);color:var(--tinta);border-radius:var(--raio);padding:22px 20px;margin-top:18px;text-align:left;font-size:17px;box-shadow:var(--sombra)}
+.carta del{color:var(--vermelho);text-decoration-thickness:2px}
+.carta ins{color:var(--verde);text-decoration:none;font-weight:700}
+.carta .ass{margin-top:14px;text-align:right;font-style:italic;color:var(--suave)}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.fotos figure{background:#fff;padding:7px 7px 4px;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.4);transform:rotate(-2deg)}
+.fotos figure:nth-child(2){transform:rotate(2.5deg)}
+.fotos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}
+.fotos figcaption{font-size:12px;color:var(--tinta);padding:5px 0 2px;font-family:var(--mono)}
+footer{text-align:center;font-family:var(--mono);font-size:11px;color:#a892bf;margin-top:34px}
+
+#som{position:fixed;right:14px;bottom:14px;z-index:40;width:52px;height:52px;border-radius:50%;font-size:22px;
+  background:var(--ouro);box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.confete{position:fixed;top:-40px;z-index:60;font-size:26px;pointer-events:none;animation:cai linear forwards}
+@keyframes cai{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div id="porta">
+  <div>
+    <div class="selo">🥚</div>
+    <h1>DAMIÃO DAY</h1>
+    <p>Sistema Oficial de Detecção de Aniversariantes<br>edição 16 de dezembro</p>
+    <button class="btn" id="entrar">Entrar com som 🔔</button>
+    <small>aviso: contém calvície projetada</small>
+  </div>
+</div>
+
+<button id="som" class="oculto" aria-label="Ligar ou desligar a música">🔊</button>
+
+<main>
+  <header class="topo">
+    <span class="faixa">16.12 · 5 atrações · 0 cabelos garantidos</span>
+    <h1>DAMIÃO DAY</h1>
+    <p>Hoje faz aniversário alguém muito especial.<br>O sistema só precisa descobrir <b>quem</b>.</p>
+  </header>
+
+  <nav class="abas" id="abas" aria-label="Atrações">
+    <button data-aba="detector"><span>🔍</span>Detector</button>
+    <button data-aba="jogo"><span>🥚</span>Carecas</button>
+    <button data-aba="previsao"><span>🔮</span>Previsão</button>
+    <button data-aba="carteirinha"><span>🪪</span>Clube</button>
+    <button data-aba="vela"><span>🕯️</span>Vela</button>
+    <button data-aba="banda"><span>🎸</span>Banda</button>
+    <button data-aba="final"><span>💌</span>Recado</button>
+  </nav>
+
+  <!-- 1 -->
+  <section class="atracao painel" id="detector">
+    <span class="num">Atração 1 de 5</span>
+    <h2>Detector de Aniversariante</h2>
+    <p class="sub">Reconhecimento facial de última geração. Margem de erro: uma careca.</p>
+    <div class="visor" id="visor">
+      <img id="visorImg" src="img/daniel.jpg" alt="Foto do aniversariante sendo analisada">
+      <div class="mira"></div><div class="feixe"></div>
+    </div>
+    <div class="terminal" id="terminal">&gt; sistema pronto. aguardando rosto...</div>
+    <div id="veredito"></div>
+    <div class="linha-btn">
+      <button class="btn" id="btnScan">Escanear aniversariante</button>
+    </div>
+    <div class="proxima"><button class="btn" data-ir="jogo">Próxima: De quem é essa careca? →</button></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="atracao painel" id="jogo">
+    <span class="num">Atração 2 de 5</span>
+    <h2>De quem é essa careca?</h2>
+    <p class="sub">Ajude a calibrar o sistema. Imagens ampliadas em laboratório.</p>
+    <div id="jogoArea"></div>
+    <div class="proxima"><button class="btn" data-ir="previsao">Próxima: Previsão Capilar →</button></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="atracao painel" id="previsao">
+    <span class="num">Atração 3 de 5</span>
+    <h2>Previsão Capilar do Damião</h2>
+    <p class="sub">Arraste e veja o futuro. A ciência não erra (a mãe também não).</p>
+    <div class="retrato">
+      <img src="img/daniel.jpg" alt="Daniel">
+      <svg viewBox="0 0 640 802" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="pele" cx="50%" cy="62%" r="62%">
+            <stop offset="0" stop-color="#e9b999"/><stop offset=".65" stop-color="#dca585"/><stop offset="1" stop-color="#bd8668"/>
+          </radialGradient>
+          <filter id="borra"><feGaussianBlur stdDeviation="7"/></filter>
+          <filter id="borra2"><feGaussianBlur stdDeviation="14"/></filter>
+          <clipPath id="recorte"><circle id="clipC" cx="362" cy="250" r="0"/></clipPath>
+        </defs>
+        <g clip-path="url(#recorte)">
+          <path id="domo" filter="url(#borra)" fill="url(#pele)"
+            d="M166 380 C146 240 232 108 372 108 C506 108 580 230 566 430 C536 420 510 350 496 300 C468 258 410 240 330 242 C268 246 232 280 216 330 C204 352 184 372 160 392Z"/>
+        </g>
+        <ellipse id="brilho" cx="330" cy="178" rx="70" ry="26" fill="#fff" opacity="0" filter="url(#borra2)" transform="rotate(-12 330 178)"/>
+        <g id="mitra" opacity="0">
+          <path d="M214 196 C232 96 300 30 366 -30 C432 30 500 96 518 196 C420 172 312 172 214 196Z" fill="#fffdf5" stroke="#e6b94a" stroke-width="8"/>
+          <path d="M366 -20 L366 180 M250 150 C330 130 402 130 482 150" stroke="#e6b94a" stroke-width="10" fill="none"/>
+        </g>
+      </svg>
+    </div>
+    <div class="ano" id="ano">2026</div>
+    <input type="range" id="slider" min="0" max="100" value="0" aria-label="Ano da previsão">
+    <div class="escala"><span>2026</span><span>2035</span><span>2045</span></div>
+    <div class="medidor"><i id="barra"></i></div>
+    <div class="fase" id="fase"></div>
+    <div class="frase" id="frase"></div>
+    <div class="proxima"><button class="btn" data-ir="carteirinha">Próxima: Carteirinha do Clube →</button></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="atracao painel" id="carteirinha">
+    <span class="num">Atração 4 de 5</span>
+    <h2>Carteirinha do Clube</h2>
+    <p class="sub">Documento emitido automaticamente. Não aceita recurso.</p>
+    <canvas id="cartao" width="1000" height="630"></canvas>
+    <div class="linha-btn">
+      <button class="btn" id="baixar">Baixar carteirinha</button>
+    </div>
+    <div class="juramento">
+      <h3>JURAMENTO (verso)</h3>
+      <p id="juramentoTxt"></p>
+    </div>
+    <div class="proxima"><button class="btn" data-ir="vela">Próxima: Velinha de São Damião →</button></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="atracao painel" id="vela">
+    <span class="num">Atração 5 de 5</span>
+    <h2>Velinha de São Damião</h2>
+    <p class="sub">Protetor dos que ainda têm cabelo. Toque na vela para acender.</p>
+    <div class="altar" id="altar">
+      <div class="vela" id="velaBtn" role="button" tabindex="0" aria-label="Acender a vela">
+        <div class="chama"></div><div class="pavio"></div>
+        <div class="copo"><div class="rotulo">
+          <div class="santo"></div>
+          <b>SÃO DAMIÃO</b>
+          <span>vela de 7 dias<br>padroeiro das entradas</span>
+        </div></div>
+      </div>
+      <div class="dica" id="dica">👆 toque para acender</div>
+    </div>
+    <div class="oracao oculto" id="oracao">
+      <h3>ORAÇÃO DO ANIVERSARIANTE</h3>
+      <p id="oracaoTxt"></p>
+      <div class="amem">Amém. 🙏</div>
+    </div>
+    <div class="proxima"><button class="btn" data-ir="banda">Próxima: THE CARECAS →</button></div>
+  </section>
+
+  <!-- banda -->
+  <section class="atracao painel" id="banda">
+    <span class="num">Atração bônus</span>
+    <h2>THE CARECAS</h2>
+    <p class="sub">Os quatro rapazes que conquistaram o mundo sem gastar com pente.</p>
+    <div class="disco">
+      <div class="disco-topo">
+        <h3>The Carecas</h3>
+        <div class="selo-v">Os Carecas São Demais</div>
+      </div>
+      <div class="grade" id="grade"></div>
+      <div class="disco-rodape"><span>stereo · 16.12</span><span>gravadora mamãe records</span></div>
+    </div>
+    <div class="formacao" id="formacao"></div>
+    <div class="faixas">
+      <h3>LADO A (letras: mamãe)</h3>
+      <ol>
+        <li>Hoje o Frescor da Manhã</li>
+        <li>Meu Belíssimo Irmão</li>
+        <li>Sonhe Grande (A Testa Também)</li>
+        <li>Propósitos Claros</li>
+        <li>Vida Plena, Linda e Longa</li>
+        <li>Te Amo e Te Admiro</li>
+      </ol>
+    </div>
+    <div class="proxima"><button class="btn" data-ir="final">Ver o recado final →</button></div>
+  </section>
+
+  <!-- final -->
+  <div class="final painel" id="final">
+    <h2>Agora é sério</h2>
+    <p style="color:#d9cbe8;margin-top:8px">A mensagem oficial, com as devidas correções:</p>
+    <div class="carta">
+      <p>Hoje o frescor da manhã veio saudar meu belíssimo <del>filho</del> <ins>irmão</ins> <del>Damião</del> <ins>Daniel</ins> por seu aniversário! 🥳</p>
+      <p style="margin-top:10px">Parabéns meu <del>filho</del> <ins>irmão</ins> lindo, inteligente, incrível e abençoado 🤩, sonhe grande, tenha propósitos claros e busque realizar todos, sempre com o auxílio de Deus, ✨ que o Senhor te abençoe e te ilumine! Vida plena, linda e longa! Te amo e te admiro! <del>Obrigada</del> <ins>Obrigado</ins> por meu <del>filho</del> <ins>irmão</ins>!!! ❤️👏🏼👏🏼👏🏼👏🏼🎉🎂🎁🎊</p>
+      <p class="ass">— texto: mamãe · adaptação e calvície: seu irmão</p>
+    </div>
+    <div class="fotos">
+      <figure><img src="img/dupla.jpg" alt="Os dois irmãos" style="object-position:50% 40%"><figcaption>antes da previsão</figcaption></figure>
+      <figure><img src="img/carecas.png" alt="Montagem careca"><figcaption>depois da previsão</figcaption></figure>
+    </div>
+    <div class="linha-btn" style="margin-top:26px">
+      <button class="btn" id="zap">Mandar no grupo 📲</button>
+      <button class="btn sec" id="festa">Mais confete</button>
+    </div>
+    <footer>DAMIÃO DAY · feito com amor e Ctrl+C / Ctrl+V · nenhum cabelo foi ferido (ainda)</footer>
+  </div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const MSG = "Hoje o frescor da manhã veio saudar meu belíssimo irmão Daniel por seu aniversário! 🥳 Parabéns meu irmão lindo, inteligente, incrível e abençoado 🤩, sonhe grande, tenha propósitos claros e busque realizar todos, sempre com o auxílio de Deus, ✨ que o Senhor te abençoe e te ilumine! Vida plena, linda e longa! Te amo e te admiro! Obrigado por meu irmão!!! ❤️👏🏼👏🏼👏🏼👏🏼🎉🎂🎁🎊";
+const espera = ms => new Promise(r => setTimeout(r, ms));
+
+/* ================= MÚSICA =================
+   Toca o arquivo "musica.mp3" (mesma pasta do index.html) em loop.
+   Se o arquivo não existir, cai no "Parabéns pra Você" em órgão gerado no navegador. */
+const Som = (() => {
+  let ctx, master, ligado = false, timer, arquivo = null, usarArquivo = false;
+  const N = {G3:196,C3:130.81,F3:174.61,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
+  const MEL = [["G4",.75],["G4",.25],["A4",1],["G4",1],["C5",1],["B4",2],
+               ["G4",.75],["G4",.25],["A4",1],["G4",1],["D5",1],["C5",2],
+               ["G4",.75],["G4",.25],["G5",1],["E5",1],["C5",1],["B4",1],["A4",1],
+               ["F5",.75],["F5",.25],["E5",1],["C5",1],["D5",1],["C5",2],[null,2]];
+  const BAIXO = [[null,1],["C3",3],["G3",3],["G3",3],["C3",3],["C3",3],["F3",3],["C3",1],["G3",2],["C3",3],[null,1]];
+  const BEAT = 0.56;
+  function nota(f, t, d, vol, harm) {
+    harm.forEach(([mult, g]) => {
+      const o = ctx.createOscillator(), a = ctx.createGain();
+      o.type = "sine"; o.frequency.value = f * mult;
+      a.gain.setValueAtTime(0, t);
+      a.gain.linearRampToValueAtTime(vol * g, t + 0.04);
+      a.gain.setValueAtTime(vol * g, t + d - 0.06);
+      a.gain.linearRampToValueAtTime(0, t + d);
+      o.connect(a).connect(master); o.start(t); o.stop(t + d + 0.02);
+    });
+  }
+  function volta() {
+    if (!ligado) return;
+    let t = ctx.currentTime + 0.08, t0 = t;
+    MEL.forEach(([n, b]) => { if (n) nota(N[n], t, b * BEAT * 0.97, 0.16, [[1,1],[2,.5],[3,.22],[4,.12]]); t += b * BEAT; });
+    let tb = t0;
+    BAIXO.forEach(([n, b]) => { if (n) nota(N[n], tb, b * BEAT * 0.98, 0.14, [[1,1],[2,.4]]); tb += b * BEAT; });
+    timer = setTimeout(volta, (t - t0) * 1000);
+  }
+  function ligar() {
+    ligado = true;
+    if (usarArquivo) { arquivo.play().catch(() => {}); return; }
+    if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); master = ctx.createGain(); master.gain.value = 0.5; master.connect(ctx.destination); }
+    ctx.resume(); clearTimeout(timer); volta();
+  }
+  function desligar() {
+    ligado = false; clearTimeout(timer);
+    if (usarArquivo) arquivo.pause(); else if (ctx) ctx.suspend();
+  }
+  function iniciar() {
+    arquivo = new Audio("musica.mp3"); arquivo.loop = true; arquivo.volume = 0.5;
+    let decidido = false;
+    const decide = ok => { if (decidido) return; decidido = true; usarArquivo = ok; ligar(); };
+    arquivo.addEventListener("canplay", () => decide(true), { once: true });
+    arquivo.addEventListener("error", () => decide(false), { once: true });
+    arquivo.play().then(() => { decidido = true; usarArquivo = true; ligado = true; }).catch(() => {});
+    setTimeout(() => decide(false), 4000);
+  }
+  return { iniciar, alternar() { ligado ? desligar() : ligar(); return ligado; } };
+})();
+
+$("#entrar").onclick = () => { $("#porta").classList.add("oculto"); $("#som").classList.remove("oculto"); Som.iniciar(); confete(18); };
+$("#som").onclick = e => { e.currentTarget.textContent = Som.alternar() ? "🔊" : "🔇"; };
+
+/* ================= CONFETE ================= */
+function confete(n = 30) {
+  const E = ["🎉","🎊","🥚","🎂","✨","👨‍🦲","🕯️"];
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement("span"); s.className = "confete";
+    s.textContent = E[Math.random() * E.length | 0];
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.animationDuration = 2.2 + Math.random() * 2.5 + "s";
+    s.style.animationDelay = Math.random() * 0.8 + "s";
+    document.body.appendChild(s); setTimeout(() => s.remove(), 6000);
+  }
+}
+
+/* ================= 1 DETECTOR ================= */
+const ETAPAS = [
+  { log: ["localizando rosto... ok","medindo a testa... ampla","projetando calvície futura... 100%","cruzando com aniversariantes de 16/12..."],
+    img: "img/domricardo.jpg", nome: "DOM RICARDO", pct: "compatibilidade: 99,7%", erro: true,
+    nota: "Careca confirmada, óculos confirmados, aniversário em 16/12 confirmado. Caso encerrado.", btn: "Não é ele! Tentar de novo" },
+  { log: ["recalibrando sensores...","ignorando a calvície projetada...","consultando o irmão mais velho..."],
+    img: "img/daniel.jpg", nome: "DAMIÃO", pct: "compatibilidade: 98,2%", erro: true,
+    nota: "Nome localizado no cadastro do irmão. O titular nega, mas atende quando chamam.", btn: "É DANIEL! De novo" },
+  { log: ["consultando a mamãe...","mamãe respondeu com 14 emojis","corrigindo cadastro..."],
+    img: "img/daniel.jpg", nome: "DANIEL MACHADO MORAIS", pct: "vulgo Damião · confirmado pela mãe", erro: false,
+    nota: "", btn: "" }
+];
+let etapa = 0;
+$("#btnScan").onclick = async () => {
+  const b = $("#btnScan"), v = $("#visor"), t = $("#terminal"), e = ETAPAS[etapa];
+  b.disabled = true; $("#veredito").innerHTML = ""; $("#visorImg").src = "img/daniel.jpg";
+  v.classList.add("varrendo"); t.textContent = "";
+  for (const l of e.log) { t.textContent += "> " + l + "\n"; await espera(750); }
+  t.textContent += "> RESULTADO ENCONTRADO";
+  v.classList.remove("varrendo"); $("#visorImg").src = e.img;
+  let html = `<div class="veredito ${e.erro ? "erro" : ""}"><b>${e.nome}</b><span class="pct">${e.pct}</span>${e.nota ? `<p style="margin-top:6px;font-size:14px">${e.nota}</p>` : ""}</div>`;
+  if (!e.erro) {
+    html += `<div class="errata"><b>ERRATA DO SISTEMA:</b> foram detectados <b>dois</b> aniversariantes em 16/12. O sistema não errou, só se empolgou. Parabéns, Daniel! E parabéns, Dom Ricardo! 🙏🎂
+      <img src="img/dom-selfie.jpg" alt="Selfie com Dom Ricardo"></div>`;
+    confete(36);
+  }
+  $("#veredito").innerHTML = html;
+  etapa++;
+  if (etapa < ETAPAS.length) { b.textContent = e.btn; b.disabled = false; }
+  else { b.textContent = "Aniversariante identificado ✔"; }
+};
+
+/* ================= 2 JOGO ================= */
+// recorte: [arquivo, larguraOriginal, centroX, centroY, zoom]
+const RODADAS = [
+  { rec: ["img/carecas.png", 558, 160, 62, 3.2], ops: ["Damião","O Sogro","The Rock","Dom Ricardo"], certo: "O Sogro", ok: "Certo! A careca raiz, a original, a que inspirou gerações.", no: "Errou. Essa é do Sogro, a careca raiz." },
+  { rec: ["img/therock.jpg", 387, 195, 76, 2.4], ops: ["Julius","Damião","The Rock","O Sogro"], certo: "The Rock", ok: "Certo! Careca com 120 kg de músculo. O Damião só garantiu a parte da careca.", no: "Errou. É The Rock. O Damião só tem em comum o futuro capilar." },
+  { rec: ["img/domricardo.jpg", 335, 205, 92, 2.6], ops: ["Jeff Bezos","Dom Ricardo","Damião","O Sogro"], certo: "Dom Ricardo", ok: "Certo! Essa aí tem até título.", no: "Errou. Essa é de Dom Ricardo, com todo o respeito." },
+  { rec: ["img/bezos.jpg", 447, 228, 50, 2.6], ops: ["Damião","Jeff Bezos","The Rock","Dom Ricardo"], certo: "Jeff Bezos", ok: "Certo! Careca com entrega em 1 dia útil. A do Damião ainda está em trânsito.", no: "Errou. É Jeff Bezos. A careca do Damião já saiu para entrega." },
+  { rec: ["img/carecas.png", 558, 365, 42, 3.4], ops: ["O Sogro","Julius","Dom Ricardo","Damião"], certo: "Damião", ok: "Certo! É o Damião (versão 2025, editada com muito carinho).", no: "Errou. É o Damião, em uma prévia exclusiva." },
+  { rec: ["img/julius.jpg", 335, 178, 112, 2.6], ops: ["The Rock","Damião","Julius","Jeff Bezos"], certo: "Julius", ok: "Certo! E sabe quanto ele economiza de xampu por mês? O Damião logo vai saber.", no: "Errou. É o Julius. Careca que não gasta um centavo com xampu." },
+  { emoji: "🥚", ops: ["Damião","O Sogro","Dom Ricardo","Um ovo"], certo: "Damião", ok: "Exato. Damião, 2041.", no: "Tecnicamente é um ovo. O sistema registrou: Damião, 2041." },
+  { emoji: "🌕", ops: ["A Lua","Damião","The Rock","Jeff Bezos"], certo: "Damião", ok: "Isso. Damião visto de cima, 2045.", no: "É a Lua cheia. O sistema registrou: Damião visto de cima, 2045." }
+];
+RODADAS.forEach(r => { if (r.rec) new Image().src = r.rec[0]; });
+let rod = 0, pts = 0;
+function desenhaRodada() {
+  const a = $("#jogoArea");
+  if (rod >= RODADAS.length) {
+    a.innerHTML = `<div class="laudo"><p style="font-family:var(--mono);font-size:12px;color:var(--suave)">você acertou ${pts} de ${RODADAS.length}</p>
+      <b>LAUDO FINAL</b><p style="margin-top:8px">Independentemente das suas respostas, o sistema concluiu que <b>todas as carecas pertencem ao Damião</b>. Algumas só chegaram antes.</p>
+      <div class="linha-btn"><button class="btn sec" style="color:var(--roxo-800);box-shadow:inset 0 0 0 2px var(--roxo-800)" id="denovo">Jogar de novo</button></div></div>`;
+    $("#denovo").onclick = () => { rod = 0; pts = 0; desenhaRodada(); };
+    confete(20); return;
+  }
+  const r = RODADAS[rod];
+  a.innerHTML = `<div class="placar"><span>careca ${rod + 1}/${RODADAS.length}</span><span>acertos: ${pts}</span></div>
+    <div class="careca-box" id="cx">${r.emoji || ""}<span class="zoom">zoom 800%</span></div>
+    <div class="opcoes">${r.ops.map(n => `<button data-n="${n}">${n}</button>`).join("")}</div>
+    <div class="retorno" id="ret"></div>`;
+  posiciona();
+  a.querySelectorAll(".opcoes button").forEach(b => b.onclick = () => {
+    const acertou = b.dataset.n === r.certo;
+    if (acertou) pts++;
+    a.querySelectorAll(".opcoes button").forEach(x => { x.disabled = true; if (x.dataset.n === r.certo) x.classList.add("certo"); });
+    if (!acertou) b.classList.add("errado");
+    $("#ret").innerHTML = (acertou ? r.ok : r.no) + `<div class="linha-btn" style="margin-top:10px"><button class="btn" id="prox">${rod + 1 < RODADAS.length ? "Próxima careca" : "Ver laudo"}</button></div>`;
+    $("#prox").onclick = () => { rod++; desenhaRodada(); };
+  });
+}
+function posiciona() {
+  const r = RODADAS[rod], box = $("#cx");
+  if (!r || !r.rec || !box || !box.clientWidth) return;
+  const [src, w, cx, cy, k] = r.rec;
+  box.style.backgroundImage = `url(${src})`;
+  box.style.backgroundSize = w * k + "px auto";
+  box.style.backgroundPosition = `${box.clientWidth / 2 - cx * k}px ${105 - cy * k}px`;
+}
+desenhaRodada();
+
+/* ================= 3 PREVISÃO ================= */
+const FASES = [
+  [0,  "Cabelo pleno, lindo e longo", "“Vida plena, linda e longa!” (o cabelo também, por enquanto)"],
+  [15, "Entradas discretas", "“Sonhe grande.” A testa ouviu e começou a sonhar grande também."],
+  [35, "Entradas com propósito claro", "“Tenha propósitos claros.” E clara, pelo jeito, vai ficando a cabeça."],
+  [55, "Coroa em expansão", "“Que o Senhor te ilumine!” Pedido atendido: já reflete."],
+  [75, "Testa plena, linda e longa", "“Inteligente, incrível e abençoado.” E aerodinâmico."],
+  [92, "Careca oficial", "Reencontro histórico com o sogro. Um abraço entre iguais."],
+  [100,"Nível máximo: episcopal", "Cabelo zero, bênçãos mil. Dom Ricardo aprova o visual. 🙏"]
+];
+function previsao() {
+  const v = +$("#slider").value, p = v / 100;
+  $("#ano").textContent = 2026 + Math.round(p * 19);
+  $("#clipC").setAttribute("r", (p * 330).toFixed(0));
+  $("#domo").style.opacity = Math.min(1, p * 1.6);
+  $("#brilho").style.opacity = Math.max(0, (p - .55) * 1.7);
+  $("#mitra").style.opacity = v >= 100 ? 1 : 0;
+  $("#barra").style.width = v + "%";
+  let f = FASES[0]; for (const x of FASES) if (v >= x[0]) f = x;
+  $("#fase").textContent = f[1]; $("#frase").textContent = f[2];
+}
+$("#slider").oninput = previsao; previsao();
+
+/* ================= 4 CARTEIRINHA ================= */
+function carteirinha() {
+  const c = $("#cartao"), g = c.getContext("2d"), W = 1000, H = 630;
+  const grad = g.createLinearGradient(0, 0, W, H); grad.addColorStop(0, "#3b1f59"); grad.addColorStop(1, "#1c0f2b");
+  g.fillStyle = grad; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "#e6b94a"; g.lineWidth = 6; g.strokeRect(18, 18, W - 36, H - 36);
+  g.lineWidth = 1.5; g.strokeRect(30, 30, W - 60, H - 60);
+  g.fillStyle = "#f6dc8f"; g.textAlign = "center";
+  g.font = "800 50px Cinzel, Georgia, serif"; g.fillText("CLUBE DOS CARECAS", W / 2, 104);
+  g.font = "500 20px 'DM Mono', monospace"; g.fillStyle = "#dcc7f0";
+  g.fillText("SEÇÃO FAMÍLIA MACHADO MORAIS  ·  FUNDADO PELO SOGRO", W / 2, 140);
+  // foto
+  const img = new Image();
+  img.onload = () => {
+    g.save(); g.beginPath(); g.roundRect(64, 184, 280, 340, 16); g.clip();
+    g.drawImage(img, 285, 0, 190, 231, 64, 184, 280, 340); g.restore();
+    g.strokeStyle = "#e6b94a"; g.lineWidth = 5; g.beginPath(); g.roundRect(64, 184, 280, 340, 16); g.stroke();
+    // carimbo
+    g.save(); g.translate(250, 500); g.rotate(-0.22); g.strokeStyle = "#ff6b5e"; g.fillStyle = "#ff6b5e"; g.lineWidth = 5;
+    g.beginPath(); g.roundRect(-118, -30, 236, 60, 8); g.stroke();
+    g.font = "800 30px Cinzel, Georgia, serif"; g.textAlign = "center"; g.fillText("PRÉ-APROVADO", 0, 11); g.restore();
+  };
+  img.src = "img/carecas.png";
+  // campos
+  g.textAlign = "left";
+  const campo = (rot, val, y, grande) => {
+    g.font = "500 17px 'DM Mono', monospace"; g.fillStyle = "#b69fd0"; g.fillText(rot, 384, y);
+    g.font = (grande ? "800 40px Cinzel, Georgia, serif" : "700 27px 'DM Sans', sans-serif"); g.fillStyle = "#fffaf0"; g.fillText(val, 384, y + (grande ? 44 : 34));
+  };
+  campo("NOME", "DAMIÃO", 200, true);
+  campo("NOME QUE ELE PREFERE", "Daniel Machado Morais", 276);
+  campo("CATEGORIA", "Aspirante (com futuro brilhante)", 346);
+  campo("ADMISSÃO PREVISTA", "em breve · ver Previsão Capilar", 416);
+  campo("MATRÍCULA", "1612-2026", 486);
+  g.font = "500 17px 'DM Mono', monospace"; g.fillStyle = "#b69fd0"; g.fillText("PRESIDENTE DE HONRA", 640, 486);
+  g.font = "700 27px 'DM Sans', sans-serif"; g.fillStyle = "#fffaf0"; g.fillText("Dom Ricardo", 640, 520);
+  g.textAlign = "center"; g.font = "500 17px 'DM Mono', monospace"; g.fillStyle = "#f6dc8f";
+  g.fillText("válida em todo o território familiar  ·  intransferível  ·  irrevogável", W / 2, 578);
+}
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(carteirinha);
+$("#baixar").onclick = () => { const a = document.createElement("a"); a.download = "carteirinha-damiao.png"; a.href = $("#cartao").toDataURL("image/png"); a.click(); };
+$("#juramentoTxt").textContent = "Eu, Damião, prometo aceitar com serenidade o que o tempo levar e guardar com carinho o que a mamãe escreveu: " + MSG;
+
+/* ================= 5 VELA ================= */
+function acender() {
+  const al = $("#altar"), on = al.classList.toggle("acesa");
+  $("#oracao").classList.toggle("oculto", !on);
+  if (on) {
+    const n = (+localStorage.getItem("velasDamiao") || 0) + 1; localStorage.setItem("velasDamiao", n);
+    $("#dica").textContent = `🕯️ vela acesa · você já acendeu ${n} ${n === 1 ? "vez" : "vezes"}`;
+    $("#oracaoTxt").textContent = "São Damião, protetor das entradas e padroeiro dos que ainda têm cabelo, olhai por este vosso xará. " + MSG;
+  } else $("#dica").textContent = "👆 toque para acender";
+}
+$("#velaBtn").onclick = acender;
+$("#velaBtn").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); acender(); } };
+
+/* ================= BANDA =================
+   Para trocar um integrante: mude a linha dele aqui.
+   [nome, papel, arquivo, larguraDaImagem, centroX, centroY, larguraDoRosto] */
+const BANDA = [
+  ["Damião",      "vocal e entradas",       "img/carecas.png",    558, 365, 100, 150],
+  ["O Sogro",     "careca base",            "img/carecas.png",    558, 160, 115, 150],
+  ["Dom Ricardo", "teclado e bênção final", "img/domricardo.jpg", 335, 210, 150, 190],
+  ["The Rock",    "bateria (no braço)",     "img/therock.jpg",    387, 195, 150, 230]
+];
+const POSES = [[1, 0, 0, 0], [1.3, 0, -.06, 1], [.88, .05, 0, 0], [1.45, 0, .08, 0], [1.1, -.05, .02, 1]];
+$("#grade").innerHTML = BANDA.map(([nome, , src, w, cx, cy, rosto], i) => POSES.map((_, j) => {
+  const [z, dx, dy, flip] = POSES[(j + i * 2) % POSES.length], k = w / rosto * z;
+  const esq = -((cx / w + dx * rosto / w) * k - .5) * 100, topo = -((cy / w + dy * rosto / w) * k - .5) * 100;
+  return `<div class="quadro ${flip ? "espelho" : ""}"><img src="${src}" alt="${nome}" style="width:${(k * 100).toFixed(1)}%;left:${esq.toFixed(1)}%;top:${topo.toFixed(1)}%"></div>`;
+}).join("")).join("");
+$("#formacao").innerHTML = BANDA.map(([nome, papel]) => `<div><b>${nome}</b><span>${papel}</span></div>`).join("");
+
+/* ================= FINAL ================= */
+$("#festa").onclick = () => confete(50);
+$("#zap").onclick = () => {
+  const txt = "🥚 DAMIÃO DAY 🥚\n" + MSG + "\n\n" + location.href.split("#")[0];
+  window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
+};
+/* ================= ABAS ================= */
+const ABAS = ["detector", "jogo", "previsao", "carteirinha", "vela", "banda", "final"];
+function mostrar(id, rolar = true) {
+  if (!ABAS.includes(id)) id = ABAS[0];
+  document.querySelectorAll(".painel").forEach(p => p.classList.toggle("ativa", p.id === id));
+  document.querySelectorAll("#abas button").forEach(b => b.classList.toggle("ativa", b.dataset.aba === id));
+  history.replaceState(null, "", "#" + id);
+  if (id === "jogo") posiciona();
+  if (id === "final") confete(40);
+  if (rolar) window.scrollTo({ top: $("#abas").offsetTop, behavior: "auto" });
+}
+document.querySelectorAll("#abas button").forEach(b => b.onclick = () => mostrar(b.dataset.aba));
+document.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => mostrar(b.dataset.ir));
+mostrar(location.hash.slice(1), false);
+</script>
+</body>
+</html>
